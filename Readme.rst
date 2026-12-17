@@ -40,7 +40,7 @@ dependencies changed, use the `dcor-update.yml` playbook (note that
 for sending the status email to the maintainer, the `-J` option for
 the vault password is required)::
 
-    ansible-playbook -J -i staging dcor-update.yml
+    ansible-playbook -J -i staging.ini dcor-update.yml
 
 
 Backups
@@ -51,7 +51,7 @@ create unencrypted backups of the CKAN database and the CKAN storage directory
 
 To create a backup, run::
 
-    ansible-playbook -i staging backup-create.yml
+    ansible-playbook -i staging.ini backup-create.yml
 
 This will create a compressed backup in the corresponding ``backups/host-*`` directory.
 For restoring a backup, you have to rename it to ``restore_instance.tar.bz2`` in the
@@ -60,7 +60,7 @@ variable is different on the restore host, you will have to either manually
 move the files after restoring or modify the backup file in-place.
 To restore a backup, run::
 
-    ansible-playbook -i staging backup-restore.yml
+    ansible-playbook -i staging.ini backup-restore.yml
 
 Only hosts for which the ``restore_instance.tar.bz2`` files exist will be restored
 from backup.
