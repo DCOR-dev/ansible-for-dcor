@@ -94,6 +94,9 @@
           source {{ CKAN_ENVIRONMENT_ACTIVATE }}
           ckan dcor-import-figshare
       when: DCOR_FIGSHARE_IMPORT | bool
+      # The figshare datasets are only demo data. Do not abort the
+      # deployment if figshare or its API is not available.
+      ignore_errors: true
 
     - name: Make sure storage directory is owned by www-data
       ansible.builtin.file:
